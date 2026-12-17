@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sabor & Cia Lanchonete — O melhor lanche da região</title>
+  <link rel="shortcut icon" href="img/hamburguer.png" type="image/x-icon">
+  <meta name="description" content="Hambúrgueres artesanais, porções crocantes e aquele sabor de sempre. Peça rápido pelo celular.">
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <link href="style.css" rel="stylesheet">
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar navbar-expand-md sticky-top">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">
+        Sabor &amp; Cia
+        <small>LANCHONETE</small>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu" aria-controls="menu" aria-expanded="false" aria-label="Abrir menu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="menu">
+        <ul class="navbar-nav mx-md-auto gap-md-1 py-2 py-md-0">
+          <li class="nav-item"><a class="nav-link active" href="index.html">Início</a></li>
+          <li class="nav-item"><a class="nav-link" href="cardapio.html">Cardápio</a></li>
+          <!-- "Acompanhar Pedido" só aparece depois do pagamento aprovado (ver script no fim) -->
+          <li class="nav-item d-none" id="nav-acompanhar"><a class="nav-link" href="acompanhar.html">Acompanhar Pedido</a></li>
+        </ul>
+        <a class="btn btn-cheddar rounded-pill" href="https://wa.me/5500000000000?text=Ol%C3%A1!%20Quero%20fazer%20um%20pedido" target="_blank" rel="noopener">
+          <i class="bi bi-whatsapp me-1"></i> WhatsApp
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="container py-5">
+      <div class="row align-items-center g-4">
+        <div class="col-lg-6 order-2 order-lg-1">
+          <h1>Mais que hambúrgueres, entregamos sabor!</h1>
+          <p class="mt-3">Hambúrgueres artesanais, porções crocantes e aquele sabor de sempre. Peça rápido pelo celular.</p>
+          <div class="d-flex flex-wrap gap-2 mt-4">
+            <a class="btn btn-preto btn-lg rounded-pill px-4" href="https://wa.me/5500000000000?text=Ol%C3%A1!%20Quero%20fazer%20um%20pedido" target="_blank" rel="noopener">
+              <i class="bi bi-whatsapp me-1"></i> Pedir pelo WhatsApp
+            </a>
+            <a class="btn btn-contorno btn-lg rounded-pill px-4" href="cardapio.html">
+              Ver Cardápio <i class="bi bi-arrow-right ms-1"></i>
+            </a>
+          </div>
+        </div>
+        <div class="col-lg-6 order-1 order-lg-2 text-center hero-img-wrap">
+          <div class="selo"><small>A partir de</small><strong>R$ 18,90</strong></div>
+          <img class="hero-img" src="img/hamburguer-artesanal.jpeg" alt="Hambúrguer artesanal com cheddar derretido e bacon" width="325" height="325">
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIS VENDIDOS -->
+  <main>
+    <section class="container py-5">
+      <h2 class="mb-4 display-6">Mais Vendidos</h2>
+      <div class="row g-3 g-md-4">
+
+        <div class="col-12 col-sm-6 col-lg-4">
+          <article class="card produto">
+            <img src="img/x-bacon-cheddar.jpg" class="card-img-top" alt="X-Bacon Cheddar">
+            <div class="card-body d-flex justify-content-between align-items-center">
+              <div>
+                <h3 class="h6 mb-1 produto-nome">X-Bacon Cheddar</h3>
+                <span class="preco">R$ 24,90</span>
+              </div>
+              <a href="cardapio.html" class="btn btn-add" aria-label="Adicionar X-Bacon Cheddar">+</a>
+            </div>
+          </article>
+        </div>
+
+        <div class="col-12 col-sm-6 col-lg-4">
+          <article class="card produto">
+            <img src="img/x-sabor-da-casa.jpg" class="card-img-top" alt="X-Sabor da Casa">
+            <div class="card-body d-flex justify-content-between align-items-center">
+              <div>
+                <h3 class="h6 mb-1 produto-nome">X-Sabor da Casa</h3>
+                <span class="preco">R$ 22,90</span>
+              </div>
+              <a href="cardapio.html" class="btn btn-add" aria-label="Adicionar X-Sabor da Casa">+</a>
+            </div>
+          </article>
+        </div>
+
+        <div class="col-12 col-sm-6 col-lg-4">
+          <article class="card produto">
+            <img src="img/double-cheddar-smash.jpg" class="card-img-top" alt="Double Cheddar Smash">
+            <div class="card-body d-flex justify-content-between align-items-center">
+              <div>
+                <h3 class="h6 mb-1 produto-nome">Double Cheddar Smash</h3>
+                <span class="preco">R$ 28,90</span>
+              </div>
+              <a href="cardapio.html" class="btn btn-add" aria-label="Adicionar Double Cheddar Smash">+</a>
+            </div>
+          </article>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- RODAPÉ -->
+  <footer class="py-3">
+    <div class="container d-flex flex-column flex-md-row justify-content-between gap-1 text-center text-md-start">
+      <span>&copy; 2025 Lanchonete Sabor &amp; Cia</span>
+      <span>Rua das Flores, 123 — Centro</span>
+      <a href="https://instagram.com/saborcia.lanchonete" target="_blank" rel="noopener">@saborcia.lanchonete</a>
+    </div>
+  </footer>
+
+  <a class="whats-fixo d-md-none" href="https://wa.me/5500000000000?text=Ol%C3%A1!%20Quero%20fazer%20um%20pedido" target="_blank" rel="noopener" aria-label="Pedir pelo WhatsApp">
+    <i class="bi bi-whatsapp"></i>
+  </a>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // "Acompanhar Pedido" fica oculto até o pagamento ser aprovado.
+    // Quando o back-end confirmar o pagamento, grave: localStorage.setItem('pagamentoAprovado', 'true')
+    try {
+      if (localStorage.getItem('pagamentoAprovado') === 'true') {
+        document.getElementById('nav-acompanhar').classList.remove('d-none');
+      }
+    } catch (e) { /* sem localStorage: mantém oculto */ }
+  </script>
+</body>
+</html>
