@@ -58,3 +58,29 @@ footer a:hover { text-decoration: underline; }
 .whats-fixo { position: fixed; right: 1rem; bottom: 1rem; z-index: 1030; width: 3.5rem; height: 3.5rem; border-radius: 50%; background: #25D366; color: var(--branco); display: grid; place-items: center; font-size: 1.7rem; box-shadow: 0 4px 12px rgba(0,0,0,.3); }
 
 .produto-nome { font-family: 'Barlow', sans-serif; font-weight: 600; }
+
+/* ===== CARDÁPIO ===== */
+.cardapio-topo { background: var(--preto); color: var(--branco); }
+.cardapio-topo a { color: var(--branco); text-decoration: none; }
+.cardapio-topo .titulo { font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 1.5rem; }
+.carrinho-badge { background: var(--cheddar); color: var(--preto); font-weight: 700; border-radius: 50rem; padding: .1rem .55rem; font-size: .85rem; }
+
+.abas { background: var(--creme); position: sticky; top: 0; z-index: 1020; }
+.abas .nav-link { color: var(--preto); background: var(--branco); border: 1px solid #e3dfd3; border-radius: 50rem; font-weight: 600; padding: .4rem 1.1rem; white-space: nowrap; }
+.abas .nav-link.active { background: var(--cheddar); border-color: var(--cheddar); color: var(--preto); }
+.abas .nav { flex-wrap: nowrap; overflow-x: auto; gap: .5rem; padding: .75rem 0; scrollbar-width: none; }
+
+.item { background: var(--branco); border-radius: 1rem; box-shadow: 0 2px 10px rgba(0,0,0,.06); padding: .75rem; display: flex; gap: .85rem; align-items: center; }
+.item-foto { width: 88px; height: 88px; border-radius: .75rem; object-fit: cover; flex: none; background: #efe9d9; display: grid; place-items: center; font-size: 2rem; color: #b9a56a; }
+.item h3 { font-family: 'Barlow', sans-serif; font-weight: 600; font-size: 1rem; margin: 0; }
+.item .desc { font-size: .8rem; color: #6b6b6b; margin: .1rem 0 .25rem; }
+.tag-mais { background: #d62b1f; color: var(--branco); font-size: .65rem; font-weight: 700; padding: .1rem .45rem; border-radius: .3rem; text-transform: uppercase; margin-left: .35rem; vertical-align: middle; }
+
+.barra-pedido { position: fixed; left: 0; right: 0; bottom: 0; z-index: 1030; background: var(--cheddar); border-top: 3px solid var(--preto); padding: .75rem 0 calc(.75rem + env(safe-area-inset-bottom, 0px)); }
+.barra-pedido button { width: 100%; background: transparent; border: 0; font-weight: 700; font-size: 1.05rem; display: flex; justify-content: space-between; align-items: center; color: var(--preto); }
+body.cardapio { padding-bottom: 5.5rem; }
+
+.qtd { display: inline-flex; align-items: center; gap: .5rem; }
+.qtd button { width: 2rem; height: 2rem; border-radius: .5rem; border: 0; background: var(--cheddar); font-weight: 700; }
+.opcao-pgto { border: 2px solid #e3dfd3; border-radius: .75rem; padding: .75rem 1rem; cursor: pointer; font-weight: 600; }
+.btn-check:checked + .opcao-pgto { border-color: var(--preto); background: var(--preto); color: var(--branco); }

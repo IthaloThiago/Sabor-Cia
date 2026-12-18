@@ -1,12 +1,191 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-    <link href="style.css" rel="stylesheet">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cardápio — Sabor & Cia Lanchonete</title>
+  <link rel="shortcut icon" href="img/hamburguer.png" type="image/x-icon">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="style.css" rel="stylesheet">
 </head>
-<body>
-    <h1>cardapio</h1>
+<body class="cardapio">
+
+  <!-- TOPO -->
+  <header class="cardapio-topo py-3">
+    <div class="container d-flex justify-content-between align-items-center" style="max-width:720px">
+      <a href="index.html"><i class="bi bi-chevron-left"></i> Voltar</a>
+      <span class="titulo">Cardápio</span>
+      <span><i class="bi bi-cart3"></i> <span class="carrinho-badge" id="badge">0</span></span>
+    </div>
+  </header>
+
+  <!-- ABAS -->
+  <div class="abas">
+    <div class="container" style="max-width:720px">
+      <ul class="nav" id="abas"></ul>
+    </div>
+  </div>
+
+  <!-- LISTA -->
+  <main class="container pb-4" style="max-width:720px">
+    <div class="d-grid gap-3" id="lista"></div>
+  </main>
+
+  <!-- BARRA VER PEDIDO -->
+  <div class="barra-pedido d-none" id="barra">
+    <div class="container" style="max-width:720px">
+      <button type="button" data-bs-toggle="modal" data-bs-target="#modalPedido">
+        <span>Ver pedido (<span id="barra-qtd">0</span>)</span>
+        <span><span id="barra-total">R$ 0,00</span> <i class="bi bi-arrow-right"></i></span>
+      </button>
+    </div>
+  </div>
+
+  <!-- MODAL: RESUMO → PAGAMENTO (oculto até confirmar) → OK -->
+  <div class="modal fade" id="modalPedido" tabindex="-1" aria-labelledby="tituloModal" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 class="modal-title h4" id="tituloModal">Seu pedido</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
+        </div>
+        <div class="modal-body">
+
+          <!-- Passo 1: resumo -->
+          <div id="passo-resumo">
+            <div id="resumo-itens" class="d-grid gap-3"></div>
+            <hr>
+            <div class="d-flex justify-content-between fw-bold fs-5"><span>Total</span><span id="resumo-total">R$ 0,00</span></div>
+            <button class="btn btn-preto w-100 rounded-pill mt-3 py-2" id="btn-confirmar">Confirmar pedido</button>
+          </div>
+
+          <!-- Passo 2: pagamento (escondido) -->
+          <div id="passo-pagamento" class="d-none">
+            <p class="mb-3"><i class="bi bi-lock-fill"></i> <strong>Pagamento</strong> — Pix ou Cartão na entrega</p>
+            <div class="d-grid gap-2 mb-3">
+              <input type="radio" class="btn-check" name="pgto" id="pgto-pix" value="Pix" checked>
+              <label class="opcao-pgto" for="pgto-pix"><i class="bi bi-qr-code me-2"></i>Pix</label>
+              <input type="radio" class="btn-check" name="pgto" id="pgto-cartao" value="Cartão na entrega">
+              <label class="opcao-pgto" for="pgto-cartao"><i class="bi bi-credit-card me-2"></i>Cartão na entrega</label>
+            </div>
+            <button class="btn btn-cheddar w-100 rounded-pill py-2" id="btn-pagar">Pagar agora — <span id="pagar-total"></span></button>
+          </div>
+
+          <!-- Passo 3: sucesso -->
+          <div id="passo-ok" class="d-none text-center py-3">
+            <i class="bi bi-check-circle-fill" style="font-size:3rem;color:#1f9d55"></i>
+            <h3 class="h4 mt-2">Pagamento aprovado!</h3>
+            <p class="text-secondary">Seu pedido foi recebido e já está sendo preparado.</p>
+            <a href="acompanhar.html" class="btn btn-preto rounded-pill px-4">Acompanhar pedido</a>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    /* ====== CARDÁPIO — edite aqui nomes, preços e fotos ====== */
+    const CARDAPIO = {
+      "Lanches": [
+        { id: 1, nome: "X-Bacon Cheddar",      preco: 24.90, desc: "Pão, hambúrguer, bacon crocante e cheddar cremoso", foto: "img/x-bacon-cheddar.jpg", maisPedido: true },
+        { id: 2, nome: "X-Sabor da Casa",      preco: 22.90, desc: "Hambúrguer, queijo, bacon, alface e tomate",         foto: "img/x-sabor-da-casa.jpg" },
+        { id: 3, nome: "Double Cheddar Smash", preco: 28.90, desc: "Dois smash burgers, muito cheddar e bacon",          foto: "img/double-cheddar-smash.jpg" },
+        { id: 4, nome: "X-Salada",             preco: 19.90, desc: "Hambúrguer, queijo, alface e tomate",                foto: "img/X-salada.jpeg" }
+      ],
+      "Porções": [
+        { id: 5, nome: "Batata Frita",  preco: 16.90, desc: "Porção crocante para dividir", foto: "img/batata-frita.jpeg" },
+        { id: 6, nome: "Onion Rings",   preco: 18.90, desc: "Anéis de cebola empanados",    foto: "img/onion-ringe.jpeg" }
+      ],
+      "Bebidas": [
+        { id: 7, nome: "Refrigerante Lata", preco: 6.00, desc: "350 ml",         foto: "img/guarana-lata.jpeg" },
+        { id: 8, nome: "Suco Natural",      preco: 8.00, desc: "Sabores do dia", foto: "img/suco.jpeg" },
+        { id: 9, nome: "Água",              preco: 4.00, desc: "500 ml",         foto: "img/agua.jpeg" }
+      ],
+      "Combos": [
+        { id: 10, nome: "Combo X-Bacon", preco: 39.90, desc: "X-Bacon Cheddar + batata + refrigerante", foto: "img/x-bacon-cheddar.jpg" }
+      ]
+    };
+
+    /* ====== LÓGICA ====== */
+    const brl = v => v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+    const $ = id => document.getElementById(id);
+    const itens = Object.values(CARDAPIO).flat();
+    const carrinho = {};   // id -> quantidade
+    let aba = Object.keys(CARDAPIO)[0];
+
+    function renderAbas() {
+      $('abas').innerHTML = Object.keys(CARDAPIO).map(n =>
+        `<li class="nav-item"><button class="nav-link ${n === aba ? 'active' : ''}" data-aba="${n}">${n}</button></li>`).join('');
+    }
+    function renderLista() {
+      $('lista').innerHTML = CARDAPIO[aba].map(p => `
+        <article class="item">
+          ${p.foto ? `<img class="item-foto" src="${p.foto}" alt="${p.nome}" loading="lazy">`
+                   : `<div class="item-foto" aria-hidden="true"><i class="bi bi-cup-straw"></i></div>`}
+          <div class="flex-grow-1">
+            <h3>${p.nome}${p.maisPedido ? '<span class="tag-mais">Mais pedido</span>' : ''}</h3>
+            <p class="desc">${p.desc}</p>
+            <span class="preco fs-5">${brl(p.preco)}</span>
+          </div>
+          <button class="btn btn-add" data-add="${p.id}" aria-label="Adicionar ${p.nome}">+</button>
+        </article>`).join('');
+    }
+    function totais() {
+      let qtd = 0, total = 0;
+      for (const [id, q] of Object.entries(carrinho)) {
+        qtd += q; total += q * itens.find(i => i.id == id).preco;
+      }
+      return { qtd, total };
+    }
+    function atualizar() {
+      const { qtd, total } = totais();
+      $('badge').textContent = qtd;
+      $('barra-qtd').textContent = qtd;
+      $('barra-total').textContent = brl(total);
+      $('resumo-total').textContent = brl(total);
+      $('pagar-total').textContent = brl(total);
+      $('barra').classList.toggle('d-none', qtd === 0);
+      $('resumo-itens').innerHTML = Object.entries(carrinho).map(([id, q]) => {
+        const p = itens.find(i => i.id == id);
+        return `<div class="d-flex justify-content-between align-items-center">
+          <div><div class="fw-semibold">${p.nome}</div><small class="text-secondary">${brl(p.preco)}</small></div>
+          <div class="qtd"><button data-menos="${id}" aria-label="Diminuir">−</button><strong>${q}</strong><button data-mais="${id}" aria-label="Aumentar">+</button></div>
+        </div>`;
+      }).join('');
+      if (qtd === 0 && $('modalPedido').classList.contains('show'))
+        bootstrap.Modal.getInstance($('modalPedido')).hide();
+    }
+    function passo(nome) {
+      ['resumo', 'pagamento', 'ok'].forEach(p => $('passo-' + p).classList.toggle('d-none', p !== nome));
+      $('tituloModal').textContent = nome === 'resumo' ? 'Seu pedido' : nome === 'pagamento' ? 'Pagamento' : 'Pedido enviado';
+    }
+
+    document.addEventListener('click', e => {
+      const t = e.target.closest('button'); if (!t) return;
+      if (t.dataset.aba)   { aba = t.dataset.aba; renderAbas(); renderLista(); }
+      if (t.dataset.add)   { carrinho[t.dataset.add] = (carrinho[t.dataset.add] || 0) + 1; atualizar(); }
+      if (t.dataset.mais)  { carrinho[t.dataset.mais]++; atualizar(); }
+      if (t.dataset.menos) { if (--carrinho[t.dataset.menos] <= 0) delete carrinho[t.dataset.menos]; atualizar(); }
+    });
+
+    // Pagamento só aparece depois de confirmar o pedido
+    $('btn-confirmar').addEventListener('click', () => passo('pagamento'));
+    $('btn-pagar').addEventListener('click', () => {
+      /* AQUI entra a integração real de pagamento (Pix/gateway) quando houver back-end.
+         Por enquanto, simula a aprovação e libera o "Acompanhar Pedido". */
+      try { localStorage.setItem('pagamentoAprovado', 'true'); } catch (e) {}
+      for (const k in carrinho) delete carrinho[k];
+      $('barra').classList.add('d-none');
+      $('badge').textContent = 0;
+      passo('ok');
+    });
+    $('modalPedido').addEventListener('show.bs.modal', () => passo('resumo'));
+
+    renderAbas(); renderLista(); atualizar();
+  </script>
 </body>
 </html>
